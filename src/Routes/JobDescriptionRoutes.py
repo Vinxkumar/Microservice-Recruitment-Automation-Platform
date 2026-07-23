@@ -6,8 +6,8 @@ from Services.JdServices import GenerateJDService
 
 router = APIRouter()
 
-@router.post("/generate/{job_id}")
-def generate_jd(job_id: int, job:JdRequest) -> JdResponse:
+@router.post("/generate")
+def generate_jd(job:JdRequest) -> JdResponse:
 
     message = GenerateJdPrompt(job)
 
@@ -15,7 +15,6 @@ def generate_jd(job_id: int, job:JdRequest) -> JdResponse:
     data = generateJdService.execute()
 
     return JdResponse(
-        id = job_id,
         title = data.title,
         jd = data.jd,
     )
