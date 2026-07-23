@@ -13,7 +13,7 @@ load_dotenv()
 
 class GenerateJDService:
     def __init__(self, message: str):
-        self.token = "Bearer " + os.getenv('OPENROUTE_TOKEN')
+        self.token = "Bearer " + os.getenv('OPENROUTE_AUTH')
         self.url = os.getenv("OPENROUTE_URL")
         self.message = message
 
@@ -25,8 +25,10 @@ class GenerateJDService:
                 "X-Title":"Microservice - RecruitmentAutomationPlatform",
         }
         payload ={
-                "model": "anthropic/claude-3-opus",
-                "messages": [
+            "model": "anthropic/claude-sonnet-4",
+            "max_tokens": 2000,
+
+            "messages": [
                     {
                         "role": "system",
                         "content": "JD Generator"
@@ -43,16 +45,19 @@ class GenerateJDService:
 
         try:
             response = requests.post(self.url, headers=headers, json=payload)
+            print(f"[DEBUG] Status: {response.status_code}")
+            # print(f"[DEBUG] Body: {response.text}")
 
             response.raise_for_status()
 
             data = response.json()
             raw_content = data["choices"][0]["message"]["content"]
+            # print(f"[DEBUG] Raw content: {raw_content!r}")
 
             return JdClaudeResponse(**json.loads(raw_content))
         except requests.exceptions.RequestException as e:
-            print(e)
+            print(f"[Generate JD Service] Request error: {e}")
             return None
         except (KeyError, json.JSONDecodeError) as e:
-            print(f"[Generate JD Service]: {e}")
+            print(f"[Generate JD Service] Parse error: {e}")
             return None
