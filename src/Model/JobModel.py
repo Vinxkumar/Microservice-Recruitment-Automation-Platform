@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from Types.empType import EmpType
+from Types.experienceRange import ExperienceRange
 
 
 class JdRequest(BaseModel):
@@ -9,10 +9,10 @@ class JdRequest(BaseModel):
     pQualification: str
     mQualification: str
     techStack: list[str]
-    expRange: EmpType
+    # expRange: ExperienceRange
 
 class JdResponse(BaseModel):
-    id: int
+    # id: int | None
     title: str
     jd: str
 
