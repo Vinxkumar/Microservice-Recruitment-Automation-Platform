@@ -11,7 +11,6 @@ INPUT DATA:
 - Minimum Qualification: {role_data.mQualification}
 - Preferred Qualification: {role_data.pQualification}
 - Tech Stack: {', '.join(role_data.techStack)}
-- Experience Range: {role_data.expRange}
 
 TASK:
 Generate a professional job description using strictly the data above.
